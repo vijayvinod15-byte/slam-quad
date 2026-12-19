@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="f450">
+    <link name="body">
+      <inertial>
+        <mass>1.4</mass>
+        <inertia>
+          <ixx>0.011</ixx>
+          <iyy>0.012</iyy>
+          <izz>0.021</izz>
+        </inertia>
+      </inertial>
+      <visual name="look">
+        <geometry>
+          <mesh><uri>model://f450/meshes/body.stl</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.8 0.1 0.1 1</ambient>
+          <diffuse>0.8 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+      <collision name="touch">
+        <pose>0 0 0.01 0 0 0</pose>
+        <geometry>
+          <box><size>0.35 0.35 0.06</size></box>
+        </geometry>
+      </collision>
+    </link>
+ 
+    <!-- Propeller 1: front right -->
+    <link name="prop_1">
+      <pose>0.159 -0.159 0.043 0 0 0</pose>
+      <inertial>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.000002</ixx>
+          <iyy>0.00013</iyy>
+          <izz>0.00013</izz>
+        </inertia>
+      </inertial>
+      <visual name="look">
+        <geometry>
+          <mesh><uri>model://f450/meshes/propeller.stl</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="prop_1_joint" type="revolute">
+      <parent>body</parent>
+      <child>prop_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>prop_1_joint</joint_name>
+      <topic>prop_1_speed</topic>
+    </plugin>
+ 
+    <!-- Propeller 2: back left -->
+    <link name="prop_2">
+      <pose>-0.159 0.159 0.043 0 0 0</pose>
+      <inertial>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.000002</ixx>
+          <iyy>0.00013</iyy>
+          <izz>0.00013</izz>
+        </inertia>
+      </inertial>
+      <visual name="look">
+        <geometry>
+          <mesh><uri>model://f450/meshes/propeller.stl</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="prop_2_joint" type="revolute">
+      <parent>body</parent>
+      <child>prop_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>prop_2_joint</joint_name>
+      <topic>prop_2_speed</topic>
+    </plugin>
+ 
+    <!-- Propeller 3: front left -->
+    <link name="prop_3">
+      <pose>0.159 0.159 0.043 0 0 0</pose>
+      <inertial>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.000002</ixx>
+          <iyy>0.00013</iyy>
+          <izz>0.00013</izz>
+        </inertia>
+      </inertial>
+      <visual name="look">
+        <geometry>
+          <mesh><uri>model://f450/meshes/propeller.stl</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="prop_3_joint" type="revolute">
+      <parent>body</parent>
+      <child>prop_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>prop_3_joint</joint_name>
+      <topic>prop_3_speed</topic>
+    </plugin>
+ 
+    <!-- Propeller 4: back right -->
+    <link name="prop_4">
+      <pose>-0.159 -0.159 0.043 0 0 0</pose>
+      <inertial>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.000002</ixx>
+          <iyy>0.00013</iyy>
+          <izz>0.00013</izz>
+        </inertia>
+      </inertial>
+      <visual name="look">
+        <geometry>
+          <mesh><uri>model://f450/meshes/propeller.stl</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="prop_4_joint" type="revolute">
+      <parent>body</parent>
+      <child>prop_4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>prop_4_joint</joint_name>
+      <topic>prop_4_speed</topic>
+    </plugin>
+  </model>
+</sdf>
+ 
+ 
