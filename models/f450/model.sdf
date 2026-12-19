@@ -3,7 +3,7 @@
   <model name="f450">
     <link name="body">
       <inertial>
-        <mass>1.4</mass>
+        <mass>1.29</mass>
         <inertia>
           <ixx>0.011</ixx>
           <iyy>0.012</iyy>
@@ -25,7 +25,84 @@
           <box><size>0.35 0.35 0.06</size></box>
         </geometry>
       </collision>
+ 
+      <!-- IMU: feels tilting and shaking, like the one inside the Pixhawk -->
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>1000</update_rate>
+        <topic>imu</topic>
+      </sensor>
+ 
+      <!-- Height sensor: looks straight down, like the TFmini-S -->
+      <sensor name="down_range" type="gpu_lidar">
+        <pose>0.04 0 -0.021 0 1.5708 0</pose>
+        <topic>down_range</topic>
+        <update_rate>50</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>3</samples>
+              <min_angle>-0.015</min_angle>
+              <max_angle>0.015</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.02</min>
+            <max>12</max>
+          </range>
+        </lidar>
+      </sensor>
     </link>
+ 
+    <!-- Lidar: spins and measures distance all around, like the RPLIDAR C1 -->
+    <link name="lidar">
+      <pose>0 0 0.09 0 0 0</pose>
+      <inertial>
+        <mass>0.11</mass>
+        <inertia>
+          <ixx>0.000044</ixx>
+          <iyy>0.000044</iyy>
+          <izz>0.000044</izz>
+        </inertia>
+      </inertial>
+      <visual name="look">
+        <pose>0 0 -0.025 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.028</radius><length>0.09</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="lidar_sensor" type="gpu_lidar">
+        <topic>lidar</topic>
+        <update_rate>10</update_rate>
+        <visualize>true</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>500</samples>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>12</max>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.015</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+      <parent>body</parent>
+      <child>lidar</child>
+    </joint>
  
     <!-- Propeller 1: front right -->
     <link name="prop_1">
@@ -57,7 +134,35 @@
     </joint>
     <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
       <joint_name>prop_1_joint</joint_name>
-      <topic>prop_1_speed</topic>
+      <topic>prop_speed</topic>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_1</link_name>
+      <cp>0.09144 0 0</cp>
+      <forward>0 1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_1</link_name>
+      <cp>-0.09144 0 0</cp>
+      <forward>0 -1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
     </plugin>
  
     <!-- Propeller 2: back left -->
@@ -90,7 +195,35 @@
     </joint>
     <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
       <joint_name>prop_2_joint</joint_name>
-      <topic>prop_2_speed</topic>
+      <topic>prop_speed</topic>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_2</link_name>
+      <cp>0.09144 0 0</cp>
+      <forward>0 1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_2</link_name>
+      <cp>-0.09144 0 0</cp>
+      <forward>0 -1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
     </plugin>
  
     <!-- Propeller 3: front left -->
@@ -118,12 +251,40 @@
       <parent>body</parent>
       <child>prop_3</child>
       <axis>
-        <xyz>0 0 1</xyz>
+        <xyz>0 0 -1</xyz>
       </axis>
     </joint>
     <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
       <joint_name>prop_3_joint</joint_name>
-      <topic>prop_3_speed</topic>
+      <topic>prop_speed</topic>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_3</link_name>
+      <cp>0.09144 0 0</cp>
+      <forward>0 -1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_3</link_name>
+      <cp>-0.09144 0 0</cp>
+      <forward>0 1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
     </plugin>
  
     <!-- Propeller 4: back right -->
@@ -151,12 +312,40 @@
       <parent>body</parent>
       <child>prop_4</child>
       <axis>
-        <xyz>0 0 1</xyz>
+        <xyz>0 0 -1</xyz>
       </axis>
     </joint>
     <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
       <joint_name>prop_4_joint</joint_name>
-      <topic>prop_4_speed</topic>
+      <topic>prop_speed</topic>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_4</link_name>
+      <cp>0.09144 0 0</cp>
+      <forward>0 -1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>prop_4</link_name>
+      <cp>-0.09144 0 0</cp>
+      <forward>0 1 0</forward>
+      <upward>0 0 1</upward>
+      <area>0.001075</area>
+      <air_density>1.2041</air_density>
+      <a0>0.3</a0>
+      <cla>4.25</cla>
+      <cda>0.7669</cda>
+      <alpha_stall>1.4</alpha_stall>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0</cda_stall>
     </plugin>
   </model>
 </sdf>
