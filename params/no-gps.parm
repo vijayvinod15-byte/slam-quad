@@ -1,0 +1,18 @@
+# Extra settings for flying without GPS. Load after f450.parm.
+# Turn GPS off
+GPS1_TYPE       0
+# Turn the optical flow camera on (10 = simulator)
+SIM_FLOW_ENABLE 1
+FLOW_TYPE       10
+# Use optical flow for sideways movement, and the barometer for height
+EK3_SRC1_POSXY  0
+EK3_SRC1_VELXY  5
+EK3_SRC1_VELZ   0
+EK3_SRC1_POSZ   1
+# Without GPS the drone can't know where on Earth it is, so tell it.
+# This is ArduPilot's public practice field.
+AHRS_OPTIONS    16
+AHRS_ORIGIN_LAT -35.363262
+AHRS_ORIGIN_LON 149.165237
+AHRS_ORIGIN_ALT 584
+ 
