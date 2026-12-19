@@ -28,9 +28,9 @@
  
       <!-- IMU: feels tilting and shaking, like the one inside the Pixhawk -->
       <sensor name="imu_sensor" type="imu">
+        <pose degrees="true">0 0 0 180 0 0</pose>
         <always_on>1</always_on>
         <update_rate>1000</update_rate>
-        <topic>imu</topic>
       </sensor>
  
       <!-- Height sensor: looks straight down, like the TFmini-S -->
@@ -132,9 +132,8 @@
         <xyz>0 0 1</xyz>
       </axis>
     </joint>
-    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>prop_1_joint</joint_name>
-      <topic>prop_speed</topic>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <link_name>prop_1</link_name>
@@ -193,9 +192,8 @@
         <xyz>0 0 1</xyz>
       </axis>
     </joint>
-    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>prop_2_joint</joint_name>
-      <topic>prop_speed</topic>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <link_name>prop_2</link_name>
@@ -254,9 +252,8 @@
         <xyz>0 0 -1</xyz>
       </axis>
     </joint>
-    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>prop_3_joint</joint_name>
-      <topic>prop_speed</topic>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <link_name>prop_3</link_name>
@@ -315,9 +312,8 @@
         <xyz>0 0 -1</xyz>
       </axis>
     </joint>
-    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>prop_4_joint</joint_name>
-      <topic>prop_speed</topic>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <link_name>prop_4</link_name>
@@ -346,6 +342,91 @@
       <alpha_stall>1.4</alpha_stall>
       <cla_stall>-0.025</cla_stall>
       <cda_stall>0</cda_stall>
+    </plugin>
+ 
+    <!-- Connects the drone to ArduPilot: motion goes out, motor speeds come back -->
+    <plugin filename="ArduPilotPlugin" name="ArduPilotPlugin">
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+      <lock_step>1</lock_step>
+      <no_time_sync>1</no_time_sync>
+      <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+      <imuName>body::imu_sensor</imuName>
+      <sensor>
+        <type>rangefinder</type>
+        <index>1</index>
+        <topic>/down_range</topic>
+      </sensor>
+      <control channel="0">
+        <jointName>prop_1_joint</jointName>
+        <type>VELOCITY</type>
+        <useForce>1</useForce>
+        <multiplier>794</multiplier>
+        <offset>0</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <p_gain>0.0065</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>2.5</cmd_max>
+        <cmd_min>-2.5</cmd_min>
+        <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+      </control>
+      <control channel="1">
+        <jointName>prop_2_joint</jointName>
+        <type>VELOCITY</type>
+        <useForce>1</useForce>
+        <multiplier>794</multiplier>
+        <offset>0</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <p_gain>0.0065</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>2.5</cmd_max>
+        <cmd_min>-2.5</cmd_min>
+        <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+      </control>
+      <control channel="2">
+        <jointName>prop_3_joint</jointName>
+        <type>VELOCITY</type>
+        <useForce>1</useForce>
+        <multiplier>794</multiplier>
+        <offset>0</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <p_gain>0.0065</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>2.5</cmd_max>
+        <cmd_min>-2.5</cmd_min>
+        <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+      </control>
+      <control channel="3">
+        <jointName>prop_4_joint</jointName>
+        <type>VELOCITY</type>
+        <useForce>1</useForce>
+        <multiplier>794</multiplier>
+        <offset>0</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <p_gain>0.0065</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>2.5</cmd_max>
+        <cmd_min>-2.5</cmd_min>
+        <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+      </control>
     </plugin>
   </model>
 </sdf>

@@ -1,0 +1,18 @@
+# Settings shared by the simulated F450. Loaded after ArduPilot's copter defaults.
+FRAME_CLASS     1
+FRAME_TYPE      1
+MOT_PWM_MIN     1100
+MOT_PWM_MAX     1900
+MOT_THST_HOVER  0.45
+# 3S 5200 mAh battery
+BATT_CAPACITY   5200
+MOT_BAT_VOLT_MAX 12.6
+MOT_BAT_VOLT_MIN 9.9
+# Downward distance sensor, read from Gazebo (100 = simulator)
+RNGFND1_TYPE    100
+RNGFND1_ORIENT  25
+RNGFND1_MIN     0.10
+RNGFND1_MAX     12.0
+# ROS 2 link, switched on later
+DDS_ENABLE      0
+ 
