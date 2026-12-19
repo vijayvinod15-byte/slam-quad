@@ -77,6 +77,7 @@
       </visual>
       <sensor name="lidar_sensor" type="gpu_lidar">
         <topic>lidar</topic>
+        <gz_frame_id>lidar</gz_frame_id>
         <update_rate>10</update_rate>
         <visualize>true</visualize>
         <lidar>

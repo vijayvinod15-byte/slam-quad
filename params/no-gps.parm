@@ -16,3 +16,5 @@ AHRS_ORIGIN_LAT -35.363262
 AHRS_ORIGIN_LON 149.165237
 AHRS_ORIGIN_ALT 584
  
+# Simulator only: measure height from the room floor, not from real map data
+SIM_TERRAIN     0

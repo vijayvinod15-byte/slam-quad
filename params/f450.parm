@@ -15,10 +15,14 @@ RNGFND1_MIN     0.02
 # Height of the sensor above the floor when the drone is parked
 RNGFND1_GNDCLR  0.03
 RNGFND1_MAX     12.0
-# ROS 2 link, switched on later
-DDS_ENABLE      0
+# ROS 2 link, used for mapping
+DDS_ENABLE      1
  
 # Work out position from the sensors, like the real Pixhawk does.
 # (The simulator's default, 10, cheats by using the perfect position.)
 AHRS_EKF_TYPE   3
- 
+# Fly gently, because the room is small (metres per second)
+WP_SPD          0.5
+WP_ACC          0.5
+# Lowest takeoff height in metres (1.2 m is about 4 ft)
+PILOT_TKO_ALT_M 1.2
